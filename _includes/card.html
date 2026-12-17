@@ -1,0 +1,9 @@
+{%- assign p = include.post -%}
+<article class="card" data-url="{{ p.url }}" data-category="{{ p.categories | first }}" data-tags="{{ p.tags | join: '|' }}">
+  <a href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include cover.html image=p.image text=p.cover fallback=p.categories.first color=p.color %}</a>
+  <a class="cat" href="{{ '/notes/' | relative_url }}?category={{ p.categories | first | url_encode }}">{{ p.categories | first }}</a>
+  <h3><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h3>
+  <p class="meta">{{ p.date | date: "%Y/%m/%d" }}</p>
+  <p>{{ p.description | escape }}</p>
+  <a class="btn" href="{{ p.url | relative_url }}" aria-label="閱讀：{{ p.title | escape }}">閱讀筆記</a>
+</article>

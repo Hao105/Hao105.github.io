@@ -1,452 +1,50 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>鍾孟浩｜Java 後端、系統分析、DevOps</title>
-<meta name="description" content="鍾孟浩，資深 Java 後端工程師、系統分析師與 DevOps 工程師，10 年金融資訊經驗。">
-<meta name="theme-color" content="#00473c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<style>
-:root {
-  --pine: #00473c;
-  --mint: #cdeedd;
-  --ink: #10231e;
-  --soft: #4a5f58;
-  --sun: #ffd24a;
-  --gutter: clamp(1.25rem, 5vw, 5rem);
-  --gap: clamp(5rem, 11vw, 10rem);
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; color: var(--ink); background: #fff;
-  font: 400 1.0625rem/1.9 "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  text-autospace: normal;
-}
-h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { font-weight: 900; line-height: 1.2; text-wrap: balance; word-break: auto-phrase; }
-p { max-width: 36em; text-wrap: pretty; }
-b { font-weight: 700; }
-a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
-h2 { font-size: clamp(2.25rem, 5.5vw, 4.5rem); }
-
-/* 開場 */
-.hero {
-  min-height: 100svh; padding: 1.5rem var(--gutter) clamp(2rem, 5vw, 4rem);
-  background: var(--pine); color: var(--mint);
-  display: flex; flex-direction: column; justify-content: space-between; gap: 3rem;
-}
-nav { display: flex; flex-wrap: wrap; gap: .25rem 2rem; }
-nav a { text-decoration: none; padding: .4rem 0; }
-nav a:hover { text-decoration: underline; }
-.hero-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 5vw, 5rem); align-items: end; }
-.hero h1 { font-size: clamp(5rem, 16vw, 15rem); line-height: 1; margin-left: -.05em; white-space: nowrap; color: #fff; }
-.hero .role { margin-top: 1.5rem; font-size: clamp(1.15rem, 1.9vw, 1.6rem); line-height: 1.65; text-wrap: balance; }
-
-/* 電文：值不動，外層格式由 MT 換成 MX */
-.msg { font-family: "IBM Plex Mono", "Noto Sans TC", monospace; font-size: clamp(.95rem, 1.6vw, 1.6rem); line-height: 2.1; }
-.msg div { display: grid; grid-template-columns: 5.5em 1fr; }
-.msg .val { color: #fff; font-weight: 500; }
-.msg .tag { position: relative; }
-.msg .tag i { font-style: normal; transition: opacity .35s, transform .35s; transition-delay: calc(var(--n) * 110ms); display: inline-block; }
-.msg .mt { position: absolute; left: 0; color: var(--sun); }
-.msg .mx { opacity: 0; transform: translateY(.5em); }
-.msg.is-mx .mt { opacity: 0; transform: translateY(-.5em); }
-.msg.is-mx .mx { opacity: 1; transform: none; }
-.swap {
-  margin-top: 1.25rem; padding: .35rem 0; min-height: 44px; border: 0; background: none; color: var(--sun);
-  font: 500 1rem "Noto Sans TC", sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: .3em;
-}
-
-.controls { display: flex; flex-wrap: wrap; gap: 0 2rem; }
-
-/* 動態：只在 html.motion 時啟用，關閉時內容完整可見 */
-.stream { flex: 1 1 0; min-height: 170px; margin: 0 calc(var(--gutter) * -1); position: relative; }
-.stream canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero h1 { clip-path: inset(-5% -10%); }
-.hero h1 span { display: inline-block; }
-.motion .hero h1 span { animation: rise .9s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--n) * 130ms + 100ms); }
-@keyframes rise { from { transform: translateY(115%); } }
-main section { overflow-x: clip; }
-.big { font-variant-numeric: tabular-nums; }
-.motion h2 { transition: clip-path .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); clip-path: inset(-10% -5% -15% -5%); }
-.motion h2.wait { clip-path: inset(-10% -5% 100% -5%); transform: translateY(60%); }
-.motion [data-drift] { will-change: transform; }
-
-/* 自述 */
-.about { padding: var(--gap) var(--gutter); }
-.about p { max-width: 24em; font-size: clamp(1.5rem, 3.3vw, 2.75rem); line-height: 1.6; font-weight: 700; }
-.about p + p { margin-top: 1.5em; max-width: 36em; font-size: 1.125rem; line-height: 1.9; font-weight: 400; color: var(--soft); }
-
-/* 現在 */
-.now { padding: 0 var(--gutter) var(--gap); }
-.now > p { margin-top: 1.25rem; color: var(--soft); }
-.now article { margin-top: clamp(3rem, 6vw, 5rem); }
-.now article:nth-of-type(2) { margin-left: 17%; }
-.now article:nth-of-type(3) { margin-left: 34%; }
-.now h3 { font-size: clamp(2rem, 5vw, 4.25rem); color: var(--pine); letter-spacing: -.02em; }
-.now article p { margin-top: 1rem; }
-
-/* 重點專案 */
-.cases { background: var(--mint); padding: var(--gap) var(--gutter); }
-.case { margin-top: clamp(4rem, 8vw, 7rem); }
-.case .big { font-size: clamp(4rem, 17vw, 16rem); font-weight: 900; line-height: 1; letter-spacing: -.04em; color: var(--pine); margin-left: -.04em; }
-.case h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); margin: 1rem 0 .75rem; }
-.case.right { margin-left: 34%; }
-.pair { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem clamp(2rem, 6vw, 6rem); align-items: end; }
-.pair .big { font-size: clamp(3.5rem, 8vw, 7.5rem); }
-
-/* 經歷 */
-.path { padding: var(--gap) var(--gutter); }
-.job { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1rem clamp(2rem, 6vw, 6rem); margin-top: clamp(3.5rem, 7vw, 6rem); }
-.job h3 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); color: var(--pine); }
-.job .when { margin-top: .6rem; color: var(--soft); line-height: 1.7; }
-.job p + p { margin-top: 1em; }
-
-/* 作品 */
-.works { background: var(--ink); color: #dfeae5; padding: var(--gap) var(--gutter); }
-.works h2 { color: #fff; }
-.works > p { margin-top: 1.25rem; }
-.work { margin-top: clamp(3rem, 6vw, 5rem); }
-.work h3 a { color: var(--sun); text-decoration-color: transparent; transition: text-decoration-color .2s; overflow-wrap: anywhere; }
-.work h3 a:hover { text-decoration-color: currentColor; }
-.work h3 { font-size: clamp(1.6rem, 3vw, 2.5rem); }
-.work.lead h3 { font-size: clamp(2.25rem, 7.5vw, 6.5rem); letter-spacing: -.02em; }
-.work p { margin-top: .75rem; }
-.work .with { color: #9db5ac; }
-.more { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 8vw, 8rem); }
-
-/* 技術、學歷 */
-.craft { padding: var(--gap) var(--gutter); }
-.craft .say { margin-top: 2.5rem; }
-.craft .say p { max-width: 40em; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 2; }
-.craft .say p + p { margin-top: 1.1em; }
-.craft .say b { color: var(--pine); }
-.study { margin-top: var(--gap); display: grid; grid-template-columns: 1fr 1.2fr; gap: 3.5rem clamp(2rem, 6vw, 6rem); }
-.study h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); color: var(--pine); margin-bottom: 1rem; }
-.study p + p { margin-top: 1em; }
-
-footer { background: var(--sun); padding: var(--gap) var(--gutter) 3rem; }
-footer .mail { display: inline-block; margin: 2rem 0 1.5rem; font-size: clamp(1.15rem, 4.6vw, 4rem); font-weight: 700; line-height: 1.3; }
-
-@media (max-width: 800px) {
-  .hero-body, .pair, .job, .more, .study { grid-template-columns: minmax(0, 1fr); }
-  .hero h1 { font-size: 27vw; }
-  .case.right, .now article:nth-of-type(n) { margin-left: 0; }
-  nav { gap: .25rem 1.1rem; }
-}
-html:not(.motion) { scroll-behavior: auto; }
-html:not(.motion) * { transition: none !important; }
-</style>
+---
+layout: default
+---
 <script>
-// 預設依系統設定；使用者按過按鈕後以使用者的選擇為準
-let saved = null;
-try { saved = localStorage.getItem("motion"); } catch {}
-document.documentElement.classList.toggle("motion",
-  saved ? saved === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches);
+// 舊版首頁是履歷，舊的錨點連結轉到 /about/
+if (/^#(now|cases|path|craft|contact)$/.test(location.hash)) location.replace("{{ '/about/' | relative_url }}" + location.hash);
 </script>
-</head>
-<body>
-
-<header class="hero">
-  <nav aria-label="頁面導覽">
-    <a href="#now">現在</a>
-    <a href="#cases">重點專案</a>
-    <a href="#path">經歷</a>
-    <a href="#works">作品</a>
-    <a href="#craft">技術</a>
-    <a href="#contact">聯絡</a>
-  </nav>
-  <div class="stream" aria-hidden="true"><canvas id="stream"></canvas></div>
-  <div class="hero-body">
-    <div>
-      <h1 aria-label="鍾孟浩"><span style="--n:0">鍾</span><span style="--n:1">孟</span><span style="--n:2">浩</span></h1>
-      <p class="role">資深 Java 後端工程師，也做系統分析與 DevOps。在銀行與跨行清算系統裡工作了 10 年。</p>
-    </div>
-    <div>
-      <div class="msg" id="msg">
-        <div style="--n:0"><span class="tag"><i class="mt">:50K:</i><i class="mx">&lt;Nm&gt;</i></span><span class="val">MENG-HAO CHUNG</span></div>
-        <div style="--n:1"><span class="tag"><i class="mt">:52A:</i><i class="mx">&lt;Agt&gt;</i></span><span class="val">財金資訊股份有限公司</span></div>
-        <div style="--n:2"><span class="tag"><i class="mt">:32A:</i><i class="mx">&lt;Dt&gt;</i></span><span class="val">2016/12 至今</span></div>
-        <div style="--n:3"><span class="tag"><i class="mt">:59:</i><i class="mx">&lt;Adr&gt;</i></span><span class="val">台北內湖／台中</span></div>
-        <div style="--n:4"><span class="tag"><i class="mt">:70:</i><i class="mx">&lt;Ustrd&gt;</i></span><span class="val">Java, SA, DevOps</span></div>
+<h1 class="sr">鍾孟浩的技術筆記</h1>
+{% assign featured = site.posts | where: "featured", true %}
+<section class="slides" aria-label="精選筆記">
+  <div class="stack">
+    {% for p in featured limit: 3 %}
+    <article{% if forloop.first %} class="on"{% endif %}>
+      <a href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include cover.html image=p.image text=p.cover fallback=p.categories.first color=p.color %}</a>
+      <div>
+        <p class="meta">{{ p.categories | first }}<i></i>{{ p.date | date: "%Y/%m/%d" }}</p>
+        <h2><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h2>
+        <p>{{ p.description | escape }}</p>
       </div>
-      <div class="controls">
-        <button class="swap" id="swap" type="button">轉成 ISO 20022 格式</button>
-        <button class="swap" id="motion" type="button">暫停動畫</button>
-      </div>
-    </div>
+    </article>
+    {% endfor %}
   </div>
-</header>
-
-<main>
-<section class="about">
-  <p>從機房裡的 VMware 與 Linux 開始，寫過企業網銀，做過法人金融串接，現在負責國家級跨行系統的分析與開發。</p>
-  <p>目前任職於財金資訊，參與 ISO 20022 電文轉置、全民普發現金的雲端壓測，以及 VMware Tanzu Kubernetes 導入，同時推動 AI 自動化流程與紅隊自動化 AI 的內部資安防禦。擅長在高合規、高併發的金融環境交付安全的系統。</p>
+  <div class="dots">
+    {% for p in featured limit: 3 %}<button type="button" aria-label="{{ p.title | escape }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+    {% endfor %}
+  </div>
 </section>
 
-<section class="now" id="now">
-  <h2>現在正在做</h2>
-  <p>在財金資訊進行中的三件事。</p>
+<section class="strip" id="works" aria-label="GitHub 作品">
+  {% for w in site.data.works %}
   <article>
-    <h3>紅隊 AI 滲透測試</h3>
-    <p>用自動化的紅隊 AI 模擬攻擊情境，主動找出內部系統的弱點，趕在真正的攻擊之前補強。</p>
+    <span class="round">{% include cover.html text=w.cover color=w.color %}</span>
+    <div>
+      <h2><a href="{{ w.url }}">{{ w.name }}</a></h2>
+      <p>{{ w.text }}</p>
+      <a class="btn" href="{{ w.url }}" aria-label="{{ w.name }} 原始碼">看原始碼</a>
+    </div>
   </article>
-  <article>
-    <h3>Tanzu VKS 基礎架構</h3>
-    <p>建置 VMware Tanzu 的 vSphere Kubernetes Service（VKS）環境，作為金融系統容器化的底層平台。</p>
-  </article>
-  <article>
-    <h3>地端 Agentic AI</h3>
-    <p>使用 NVIDIA H100 自建地端推論環境，以 vLLM 提供模型服務，在上面開發能自主執行任務的 AI 代理人。</p>
-  </article>
+  {% endfor %}
 </section>
 
-<section class="cases" id="cases">
-  <h2>重點專案</h2>
-  <article class="case">
-    <div class="big">20022</div>
-    <h3>ISO 20022 國際電文轉置</h3>
-    <p>擔任系統分析師與核心開發。逆向分析既有的龐雜程式，設計 MT 電文的轉置規格與清算模型，開發 ADM 模組，並完成央行同資系統的建置串接。</p>
-  </article>
-  <article class="case right">
-    <div class="big">6000</div>
-    <h3>全民普發現金</h3>
-    <p>為全國等級的高併發系統撰寫自動化測試腳本，在 AWS 上做壓力測試。上線前先驗證系統的承載極限並協助調校參數，確保尖峰期間穩定運作。</p>
-  </article>
-  <div class="pair case">
-    <article>
-      <div class="big">AI 導入</div>
-      <h3>AI 自動化與資安防禦導入</h3>
-      <p>導入 AI 自動化流程並調整模型參數，提升維運診斷與推論的穩定度。以紅隊自動化 AI 主動模擬攻擊、測試弱點。</p>
-    </article>
-    <article>
-      <div class="big">外幣</div>
-      <h3>外幣提存建置</h3>
-      <p>開發跨系統串接與清算功能模組，確保跨幣別交易準確、帳務一致。</p>
-    </article>
-  </div>
-</section>
-
-<section class="path" id="path">
-  <h2>一路走來</h2>
-  <article class="job">
-    <div><h3>財金資訊</h3><p class="when">2021/11 至今<br>Java 工程師（全端、SA、DevOps）<br>研發部設計三組</p></div>
-    <div>
-      <p>負責國家級跨行系統 <b>FXML、FEDI</b> 的高可用維運與需求開發，從業務分析、可行性評估、規格撰寫，一路做到進度管控與測試驗收。</p>
-      <p>兼任 DevOps 工程師，參與導入 <b>VMware Tanzu Kubernetes</b>，讓傳統金融系統走向標準化部署與彈性擴充。</p>
+<div class="cols">
+  <section aria-label="最新筆記">
+    <div class="grid">
+      {% for post in site.posts limit: 6 %}{% include card.html post=post %}{% endfor %}
     </div>
-  </article>
-  <article class="job">
-    <div><h3>中國信託商業銀行</h3><p class="when">2019/06 至 2021/10<br>全球法人金融部，程式設計人員</p></div>
-    <div>
-      <p>開發法人網銀 <b>AP2AP 企業 ERP 對接平台</b>，包含 Outbound 主動推送、MMas 通知機制與跨系統電文規格。主力使用 Java 與 Oracle DB，並負責 WebLogic 部署與 SVN 版本控管。</p>
-      <p>執行<b>黑箱與白箱弱點掃描</b>及修補，參與 Code Review、單元測試與回歸測試，確保系統零高風險漏洞上線。</p>
-    </div>
-  </article>
-  <article class="job">
-    <div><h3>臺灣中小企業銀行</h3><p class="when">2018/06 至 2019/06<br>企業網路銀行，程式設計人員</p></div>
-    <div>
-      <p>以 <b>Java、Spring MVC、Hibernate、DB2</b> 開發企業網銀前後端功能，並追蹤「銀行中心 → FXML → 財金公司」的交易訊息流，排除異常。</p>
-      <p>獨立建置 WebService 與 RESTful 簡訊、郵件發送服務，整合 Google reCAPTCHA 強化防護。</p>
-    </div>
-  </article>
-  <article class="job">
-    <div><h3>聯邦商業銀行</h3><p class="when">2016/12 至 2018/06<br>系統管理人員</p></div>
-    <div>
-      <p>管理 <b>VMware</b> 虛擬機、vMotion、HA 與 DRS，排除伺服器故障。建立憑證中心啟用 SSL，部署 FTP、KMS 與 Linux／Windows 環境，並以 Dell OpenManage 統一監控主機。</p>
-      <p>用 Batch 與 Shell Script 自動化批次作業，並以 Java 開發效能監控 Log 的視覺化分析工具，縮短瓶頸診斷時間。</p>
-    </div>
-  </article>
-</section>
-
-<section class="works" id="works">
-  <h2>GitHub 上的作品</h2>
-  <p>工作之外，多半在研究怎麼讓 AI 在受限的環境裡安全地做事。點名稱可以看原始碼。</p>
-
-  <article class="work lead">
-    <h3><a href="https://github.com/Hao105/SpringAiDemo">SpringAiDemo</a></h3>
-    <p>把地端大型語言模型接進企業系統的基礎框架。結合 RAG，讓 AI 依據內部文件回答，資料不必離開自己的機器。</p>
-    <p class="with">Java 21、Spring Boot、Spring AI、llama.cpp</p>
-  </article>
-  <article class="work lead">
-    <h3><a href="https://github.com/Hao105/vibe-code">vibe-code</a></h3>
-    <p>給高資安離線環境用的聊天系統。前端、後端與 TLS 全部整合進單一 Windows 執行檔，並以 IP 白名單控管連線。</p>
-    <p class="with">Go、React、WebSocket、Docker</p>
-  </article>
-
-  <div class="more">
-    <article class="work">
-      <h3><a href="https://github.com/Hao105/openclaw-sandbox">openclaw-sandbox</a></h3>
-      <p>在斷網的 Docker 沙盒裡執行 AI 代理人，搭配本機模型、最小權限與資源上限，防止資料外洩與失控。</p>
-      <p class="with">Docker Compose、Ollama</p>
-    </article>
-    <article class="work">
-      <h3><a href="https://github.com/Hao105/AutoTOEIC-Daily">AutoTOEIC-Daily</a></h3>
-      <p>每天自動產生 20 個多益單字、例句與短文，每週再出一份試題，用 LINE 推播給訂閱者。</p>
-      <p class="with">Google Apps Script、Gemini API、LINE API</p>
-    </article>
-    <article class="work">
-      <h3><a href="https://github.com/Hao105/UCOM_Rubbish">UCOM_Rubbish</a></h3>
-      <p>前後端分離的 CMS 管理系統，包含登入驗證、角色權限、資料庫驅動的選單與異動稽核。</p>
-      <p class="with">.NET 9、Dapper、Angular 20、SQL Server</p>
-    </article>
-    <article class="work">
-      <h3><a href="https://github.com/Hao105/gemeni_CLI">gemeni_CLI</a></h3>
-      <p>用 Gemini CLI 打造 AI Agent 的開發手冊，示範如何自訂 Skill，並附上 PChome 商品抓取的實例。</p>
-      <p class="with">TypeScript、Playwright</p>
-    </article>
-    <article class="work">
-      <h3><a href="https://github.com/Hao105/CKA">CKA</a></h3>
-      <p>準備 Kubernetes 管理員認證的筆記，從 TLS 基礎一路整理到叢集的憑證架構。</p>
-      <p class="with">Kubernetes、TLS、PKI</p>
-    </article>
-  </div>
-</section>
-
-<section class="craft" id="craft">
-  <h2>熟悉的技術</h2>
-  <div class="say">
-    <p>後端以 <b>Java、Spring Boot、Spring MVC、Hibernate</b> 為主，也寫 J2EE、JSP／EJB、Node.js 與 Shell Script。</p>
-    <p>前端與介接用 <b>JavaScript、jQuery、RESTful API、SOAP</b>，以及 HTML5 與 CSS。</p>
-    <p>資料庫碰過 <b>Oracle、DB2、MS SQL、MySQL</b>，應用伺服器則有 WebLogic、WebSphere、Tomcat 與 Citrix。</p>
-    <p>部署與測試用 <b>Tanzu Kubernetes、vSphere、AWS</b> 壓測與自動化測試腳本，版控使用 SVN。地端 AI 則以 <b>vLLM</b> 搭配 H100 部署模型。</p>
-    <p>金融領域熟悉 <b>ISO 20022、SWIFT MT、FXML、FEDI、AP2AP</b>，並具備弱點修補、SSL 憑證治理與 ISO 27001 經驗。</p>
-    <p>維運過 <b>Linux、IBM AIX、Windows Server</b>，搭配 Foglight、Dell OpenManage 與 Acronis 監控和備份。</p>
-  </div>
-
-  <div class="study">
-    <div>
-      <h3>國立勤益科技大學</h3>
-      <p>電子工程系學士，2012 至 2016 年。在校以 Java 完成專題，大四參加金管會「翻轉人生公益專班」，半年內考取多張金融證照。</p>
-      <p>中文為母語，台語中等，英文能閱讀技術文件。</p>
-    </div>
-    <div>
-      <h3>9 項證照與認證</h3>
-      <p><b>資安與 Java：</b>ISO 27001 資訊安全管理系統認證、恆逸 OCJP 課程結業證明。</p>
-      <p><b>金融：</b>銀行內部控制與內部稽核、信託業業務人員、金融市場常識與職業道德、投信投顧相關法規、證券商業務員、票券商業務人員、產物保險業務員。</p>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer id="contact">
-  <h2>歡迎聯絡</h2>
-  <a class="mail" href="mailto:s830512slove@gmail.com">s830512slove@gmail.com</a>
-  <p>希望工作地點：雙北、台中、桃園、彰化、台南。<br>程式碼都在 <a href="https://github.com/Hao105">github.com/Hao105</a>。</p>
-</footer>
-
-<script>
-const root = document.documentElement, $ = id => document.getElementById(id);
-const moving = () => root.classList.contains("motion");
-
-/* 個人資料電文：動態開啟時自動來回切換，手動按過就停止自動切換 */
-const msg = $("msg"), swap = $("swap");
-let manual = false;
-function toggle() {
-  swap.textContent = msg.classList.toggle("is-mx") ? "轉回 SWIFT MT 格式" : "轉成 ISO 20022 格式";
-}
-swap.addEventListener("click", () => { manual = true; toggle(); });
-setTimeout(() => { if (!manual) toggle(); }, 1600);
-setInterval(() => { if (!manual && moving() && !document.hidden) toggle(); }, 5000);
-
-/* 電文流：同一筆資料在中線左側是 MT，右側是對應的 ISO 20022 */
-const PAIRS = [["MT103", "pacs.008"], ["MT202", "pacs.009"], ["MT940", "camt.053"],
-  [":20:", "<MsgId>"], [":32A:", "<IntrBkSttlmAmt>"], [":50K:", "<Dbtr>"], [":52A:", "<DbtrAgt>"],
-  [":57A:", "<CdtrAgt>"], [":59:", "<Cdtr>"], [":70:", "<RmtInf>"], [":71A:", "<ChrgBr>"]];
-const cv = $("stream"), cx = cv.getContext("2d");
-let W, H, size, lanes = [], visible = true, last = 0, raf = 0;
-function layout() {
-  const d = Math.min(devicePixelRatio || 1, 2);
-  W = cv.clientWidth; H = cv.clientHeight;
-  cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
-  size = W < 800 ? 15 : 20;
-  const n = Math.max(3, Math.floor(H / (size * 2.3))), gap = size * (W < 800 ? 12 : 15);
-  lanes = Array.from({ length: n }, (_, i) => {
-    const count = Math.ceil(W / gap) + 2;
-    return { y: (i + .5) * H / n, speed: 38 + (i * 29) % 47, span: count * gap,
-      items: Array.from({ length: count }, (_, k) => ({ x: k * gap + (i * 97) % gap - gap, p: PAIRS[(i * 4 + k * 3) % PAIRS.length] })) };
-  });
-  draw();
-}
-function draw() {
-  cx.clearRect(0, 0, W, H);
-  cx.font = "500 " + size + 'px "IBM Plex Mono", monospace';
-  cx.textBaseline = "middle";
-  const gate = W / 2, cut = size * .35;
-  for (const side of [0, 1]) {
-    cx.save(); cx.beginPath();
-    side ? cx.rect(gate + cut, 0, W, H) : cx.rect(0, 0, gate - cut, H);
-    cx.clip(); cx.fillStyle = side ? "#cdeedd" : "#ffd24a";
-    for (const l of lanes) for (const t of l.items) cx.fillText(t.p[side], t.x, l.y);
-    cx.restore();
-  }
-  cx.fillStyle = "#fff"; cx.fillRect(gate - 1, 0, 2, H);
-}
-function frame(t) {
-  raf = 0;
-  const dt = Math.min((t - last) / 1000, .05); last = t;
-  for (const l of lanes) for (const it of l.items) {
-    it.x += l.speed * dt;
-    if (it.x > W) it.x -= l.span;
-  }
-  draw(); play();
-}
-function play() { if (!raf && moving() && visible) raf = requestAnimationFrame(frame); }
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; play(); }).observe(cv);
-new ResizeObserver(layout).observe(cv);
-document.fonts.ready.then(draw);
-
-/* 大字隨捲動滑入，到畫面中段時定位 */
-const drifts = [...document.querySelectorAll(".case .big, .now h3, .job h3, .work h3")];
-drifts.forEach(el => { el.dataset.drift = el.closest(".right") ? -1 : 1; });
-let ticking = false;
-function drift() {
-  ticking = false;
-  const vh = innerHeight, narrow = innerWidth <= 800;
-  const tops = drifts.map(el => el.parentElement.getBoundingClientRect().top);
-  drifts.forEach((el, i) => {
-    const p = moving() ? Math.min(1, Math.max(0, (tops[i] / vh - .5) / .5)) : 0;
-    const dir = narrow ? 1 : +el.dataset.drift;
-    el.style.transform = p ? "translateX(" + dir * p * p * innerWidth * .3 + "px)" : "";
-  });
-}
-function queue() { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }
-addEventListener("scroll", queue, { passive: true });
-addEventListener("resize", queue);
-drift();
-
-/* 標題揭開、數字跑動：各一次 */
-function count(el) {
-  const end = +el.textContent, t0 = performance.now();
-  (function step(t) {
-    const k = moving() ? Math.min(1, Math.max(0, (t - t0) / 1400)) : 1;
-    el.textContent = String(Math.round(end * (1 - (1 - k) ** 4))).padStart(String(end).length, "0");
-    if (k < 1) requestAnimationFrame(step);
-  })(t0);
-}
-const seen = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  seen.unobserve(e.target);
-  if (e.target.matches("h2")) e.target.classList.remove("wait");
-  else if (moving()) count(e.target);
-}), { rootMargin: "0px 0px -10% 0px" });
-document.querySelectorAll("h2").forEach(h => { h.classList.add("wait"); seen.observe(h); });
-document.querySelectorAll(".big").forEach(b => { if (/^\d+$/.test(b.textContent)) seen.observe(b); });
-
-/* 暫停／播放 */
-const btn = $("motion");
-const label = () => { btn.textContent = moving() ? "暫停動畫" : "播放動畫"; };
-btn.addEventListener("click", () => {
-  root.classList.toggle("motion");
-  try { localStorage.setItem("motion", moving() ? "on" : "off"); } catch {}
-  label(); drift(); last = performance.now(); play();
-});
-label();
-</script>
-</body>
-</html>
+    <p class="all"><a class="btn" href="{{ '/notes/' | relative_url }}">全部 {{ site.posts.size }} 篇筆記</a></p>
+  </section>
+  {% include sidebar.html %}
+</div>

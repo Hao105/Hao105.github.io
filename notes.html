@@ -1,0 +1,16 @@
+---
+layout: default
+title: 筆記
+description: 鍾孟浩的 Kubernetes、資安與地端 AI 學習筆記。
+permalink: /notes/
+---
+<div class="cols notes">
+  <section>
+    <h1 id="heading" aria-live="polite">全部筆記</h1>
+    <p id="reset" hidden><a href="{{ '/notes/' | relative_url }}">清除篩選，顯示全部</a></p>
+    <div class="grid" id="list" data-index="{{ '/search.json' | relative_url }}">
+      {% for post in site.posts %}{% include card.html post=post %}{% endfor %}
+    </div>
+  </section>
+  {% include sidebar.html %}
+</div>

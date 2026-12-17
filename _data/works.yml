@@ -1,0 +1,16 @@
+# 首頁「作品」三格。完整清單在 about.html 的 #works
+- name: SpringAiDemo
+  text: 把地端大型語言模型接進企業系統，結合 RAG 依內部文件回答。
+  cover: RAG
+  color: pine
+  url: https://github.com/Hao105/SpringAiDemo
+- name: vibe-code
+  text: 離線環境用的聊天系統，前後端與 TLS 整合進單一執行檔。
+  cover: .exe
+  color: sun
+  url: https://github.com/Hao105/vibe-code
+- name: AutoTOEIC-Daily
+  text: 每天產生多益單字與短文，用 LINE 推播給訂閱者。
+  cover: "990"
+  color: mint
+  url: https://github.com/Hao105/AutoTOEIC-Daily

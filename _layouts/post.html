@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="post">
+  <header>
+    <a class="cat" href="{{ '/notes/' | relative_url }}?category={{ page.categories | first | url_encode }}">{{ page.categories | first }}</a>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="meta">{{ page.date | date: "%Y/%m/%d" }}{% if page.source %}<i></i><a href="{{ page.source }}">GitHub 上的原始檔</a>{% endif %}</p>
+    {% include cover.html image=page.image text=page.cover fallback=page.categories.first color=page.color %}
+  </header>
+  <div class="prose">
+{{ content }}
+  </div>
+  <ul class="tags">
+    {% for t in page.tags %}<li><a href="{{ '/notes/' | relative_url }}?tag={{ t | url_encode }}">{{ t }}</a></li>
+    {% endfor %}
+  </ul>
+  <nav class="turn" aria-label="前後篇筆記">
+    {% if page.previous.url %}<a href="{{ page.previous.url | relative_url }}"><small>上一篇</small>{{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next.url %}<a class="next" href="{{ page.next.url | relative_url }}"><small>下一篇</small>{{ page.next.title | escape }}</a>{% endif %}
+  </nav>
+</article>

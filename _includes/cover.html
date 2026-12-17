@@ -1,0 +1,2 @@
+{%- assign cover_text = include.text | default: include.fallback -%}
+<span class="cover {{ include.color | default: 'mint' }}" aria-hidden="true">{% if include.image %}<img src="{{ include.image | relative_url }}" alt="">{% else %}<span style="--n:{{ cover_text | size }}">{{ cover_text | escape }}</span>{% endif %}</span>

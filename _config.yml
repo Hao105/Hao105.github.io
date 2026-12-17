@@ -1,0 +1,24 @@
+title: 鍾孟浩
+description: 鍾孟浩的技術筆記與履歷。Java 後端、系統分析、DevOps，以及 Kubernetes 與地端 AI。
+url: https://hao105.github.io
+lang: zh-Hant
+timezone: Asia/Taipei
+email: s830512slove@gmail.com
+github: https://github.com/Hao105
+
+# 側欄自我介紹；有照片時把檔案放進 assets/，再把路徑填到 photo
+photo:
+intro: 資深 Java 後端工程師，也做系統分析與 DevOps。在銀行與跨行清算系統裡工作了 10 年。
+
+permalink: /notes/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  parse_block_html: true
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+exclude: [README.md]

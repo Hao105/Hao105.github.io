@@ -1,0 +1,22 @@
+<aside class="side">
+  <section>
+    <h2>關於我</h2>
+    {% if site.photo %}<img class="face" src="{{ site.photo | relative_url }}" alt="鍾孟浩">{% else %}<span class="face" aria-hidden="true">浩</span>{% endif %}
+    <p>{{ site.intro }}</p>
+    <a class="btn" href="{{ '/about/' | relative_url }}">看完整履歷</a>
+  </section>
+  <section>
+    <h2>分類</h2>
+    <ul>
+      {% for c in site.categories %}<li><a href="{{ '/notes/' | relative_url }}?category={{ c[0] | url_encode }}">{{ c[0] }}（{{ c[1].size }}）</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section>
+    <h2>標籤</h2>
+    <ul class="tags">
+      {% for t in site.tags %}<li><a href="{{ '/notes/' | relative_url }}?tag={{ t[0] | url_encode }}">{{ t[0] }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+</aside>
