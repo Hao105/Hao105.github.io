@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hao105 · 個人介紹</title>
+  <meta name="description" content="個人形象與履歷介紹">
+  <style>
+    :root {
+      --fg: #1f2933;
+      --muted: #6b7785;
+      --accent: #2563eb;
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --border: #e4e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft JhengHei", system-ui, sans-serif;
+      color: var(--fg);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 64px 24px 56px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 2.2rem; }
+    header p.tagline { margin: 0; opacity: 0.9; font-size: 1.1rem; }
+    .links { margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .links a {
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.6);
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .links a:hover { background: rgba(255,255,255,0.15); }
+    main {
+      max-width: 880px;
+      margin: -28px auto 48px;
+      padding: 0 16px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    section h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      color: var(--accent);
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    .item { margin-bottom: 16px; }
+    .item:last-child { margin-bottom: 0; }
+    .item-title { font-weight: 600; }
+    .item-meta { color: var(--muted); font-size: 0.92rem; }
+    ul.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    ul.tags li {
+      background: #eef3ff;
+      color: #1e40af;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .todo { color: #b45309; background: #fff7ed; padding: 0 4px; border-radius: 4px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-bottom: 32px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>你的姓名</h1>
+    <p class="tagline">一句話介紹你的定位，例如：後端工程師 / 全端開發者</p>
+    <nav class="links">
+      <a href="mailto:your-email@example.com">Email</a>
+      <a href="https://github.com/Hao105">GitHub</a>
+      <a href="#">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="about">
+      <h2>關於我</h2>
+      <p><span class="todo">[待填]</span> 用 3–5 句話介紹你的背景、專長與目前關注的方向。</p>
+    </section>
+
+    <section id="experience">
+      <h2>工作經歷</h2>
+      <div class="item">
+        <div class="item-title"><span class="todo">[待填] 職稱</span> · <span class="todo">[待填] 公司</span></div>
+        <div class="item-meta"><span class="todo">[待填] 起迄時間</span></div>
+        <p><span class="todo">[待填]</span> 主要職責與成果（可量化更佳）。</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>專案作品</h2>
+      <div class="item">
+        <div class="item-title"><span class="todo">[待填] 專案名稱</span></div>
+        <div class="item-meta"><span class="todo">[待填] 技術棧</span></div>
+        <p><span class="todo">[待填]</span> 專案目標、你負責的部分、成果。</p>
+        <p><a href="https://github.com/Hao105/UCOM_Rubbish">UCOM_Rubbish</a></p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>技能</h2>
+      <ul class="tags">
+        <li>C# / .NET</li>
+        <li>Angular</li>
+        <li>SQL Server</li>
+        <li>Dapper</li>
+        <li><span class="todo">[待補充]</span></li>
+      </ul>
+    </section>
+
+    <section id="education">
+      <h2>學歷與證照</h2>
+      <div class="item">
+        <div class="item-title"><span class="todo">[待填] 學校 / 科系</span></div>
+        <div class="item-meta"><span class="todo">[待填] 年份</span></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>聯絡方式</h2>
+      <p>Email：<a href="mailto:your-email@example.com"><span class="todo">[待填]</span></a></p>
+      <p>GitHub：<a href="https://github.com/Hao105">github.com/Hao105</a></p>
+    </section>
+
+  </main>
+
+  <footer>© <span id="year"></span> Hao105</footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
