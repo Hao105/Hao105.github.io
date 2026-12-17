@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hao105 · 個人介紹</title>
-  <meta name="description" content="個人形象與履歷介紹">
+  <title>鍾孟浩 · 個人履歷</title>
+  <meta name="description" content="鍾孟浩｜資深 Java 後端工程師 ／ 系統分析師（SA）／ DevOps 工程師">
   <style>
     :root {
       --fg: #1f2933;
       --muted: #6b7785;
-      --accent: #2563eb;
-      --bg: #f7f8fa;
+      --accent: #1e40af;
+      --accent-2: #2563eb;
+      --bg: #f5f7fb;
       --card: #ffffff;
-      --border: #e4e7eb;
+      --border: #e2e8f0;
+      --tag-bg: #eef3ff;
+      --tag-fg: #1e40af;
     }
     * { box-sizing: border-box; }
     body {
@@ -23,26 +26,40 @@
       line-height: 1.7;
     }
     header {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      background: linear-gradient(135deg, #0f2a5c, #2563eb);
       color: #fff;
-      padding: 64px 24px 56px;
-      text-align: center;
+      padding: 56px 24px 64px;
     }
-    header h1 { margin: 0 0 8px; font-size: 2.2rem; }
-    header p.tagline { margin: 0; opacity: 0.9; font-size: 1.1rem; }
-    .links { margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .links a {
+    .header-inner { max-width: 880px; margin: 0 auto; }
+    header h1 { margin: 0; font-size: 2.2rem; letter-spacing: 0.08em; }
+    header .en { font-size: 1rem; opacity: 0.8; margin-left: 12px; letter-spacing: 0.04em; }
+    header .title { margin: 10px 0 0; font-size: 1.05rem; opacity: 0.95; }
+    header .badge {
+      display: inline-block;
+      margin-top: 14px;
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.9rem;
+    }
+    .contact {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .contact a, .contact span {
       color: #fff;
       border: 1px solid rgba(255,255,255,0.6);
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
-    .links a:hover { background: rgba(255,255,255,0.15); }
+    .contact a:hover { background: rgba(255,255,255,0.15); }
     main {
       max-width: 880px;
-      margin: -28px auto 48px;
+      margin: -36px auto 48px;
       padding: 0 16px;
     }
     section {
@@ -54,94 +71,285 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
     section h2 {
-      margin: 0 0 14px;
-      font-size: 1.25rem;
+      margin: 0 0 16px;
+      font-size: 1.2rem;
       color: var(--accent);
-      border-left: 4px solid var(--accent);
+      border-left: 4px solid var(--accent-2);
       padding-left: 10px;
     }
-    .item { margin-bottom: 16px; }
-    .item:last-child { margin-bottom: 0; }
-    .item-title { font-weight: 600; }
-    .item-meta { color: var(--muted); font-size: 0.92rem; }
-    ul.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-    ul.tags li {
-      background: #eef3ff;
-      color: #1e40af;
-      padding: 4px 12px;
-      border-radius: 6px;
-      font-size: 0.9rem;
+    .intro { margin: 0; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
     }
-    .todo { color: #b45309; background: #fff7ed; padding: 0 4px; border-radius: 4px; }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+    .stat b { display: block; font-size: 1.5rem; color: var(--accent); }
+    .stat span { font-size: 0.85rem; color: var(--muted); }
+    .job { margin-bottom: 22px; }
+    .job:last-child { margin-bottom: 0; }
+    .job-head {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: baseline;
+    }
+    .job-title { font-weight: 700; }
+    .job-role { color: var(--accent-2); font-weight: 600; }
+    .job-period {
+      background: var(--tag-bg);
+      color: var(--tag-fg);
+      border-radius: 6px;
+      padding: 2px 10px;
+      font-size: 0.88rem;
+    }
+    .job-meta { color: var(--muted); font-size: 0.9rem; margin: 2px 0 6px; }
+    ul.points { margin: 6px 0 0; padding-left: 20px; }
+    ul.points li { margin-bottom: 4px; }
+    .highlight {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 10px;
+    }
+    .highlight h4 { margin: 0 0 6px; font-size: 0.95rem; color: var(--accent); }
+    .highlight ul { margin: 0; padding-left: 18px; font-size: 0.95rem; }
+    .highlight li { margin-bottom: 4px; }
+    .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags li {
+      background: var(--tag-bg);
+      color: var(--tag-fg);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+    .skill-row { margin-bottom: 12px; }
+    .skill-row:last-child { margin-bottom: 0; }
+    .skill-row h3 { margin: 0 0 6px; font-size: 0.95rem; color: var(--muted); font-weight: 600; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .two-col h3 { margin: 0 0 8px; font-size: 1rem; }
+    .cert-group { margin-bottom: 10px; }
+    .cert-group h4 { margin: 0 0 4px; font-size: 0.9rem; color: var(--muted); }
+    .cert-group ul { margin: 0; padding-left: 18px; font-size: 0.95rem; }
+    .project { margin-bottom: 14px; }
+    .project:last-child { margin-bottom: 0; }
+    .project a { color: var(--accent-2); }
     footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-bottom: 32px; }
+    @media (max-width: 680px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.8rem; }
+      header .en { display: block; margin: 4px 0 0; }
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>你的姓名</h1>
-    <p class="tagline">一句話介紹你的定位，例如：後端工程師 / 全端開發者</p>
-    <nav class="links">
-      <a href="mailto:your-email@example.com">Email</a>
-      <a href="https://github.com/Hao105">GitHub</a>
-      <a href="#">LinkedIn</a>
-    </nav>
+    <div class="header-inner">
+      <h1>鍾孟浩<span class="en">MENG-HAO CHUNG</span></h1>
+      <p class="title">資深 Java 後端工程師 ／ 系統分析師（SA）／ DevOps 工程師</p>
+      <span class="badge">在職中 · 10 年金融資訊年資</span>
+      <nav class="contact">
+        <a href="mailto:s830512slove@gmail.com">Email</a>
+        <a href="https://github.com/Hao105">GitHub</a>
+        <span>台北市內湖區 / 台中市</span>
+        <span>希望地點：雙北 / 台中 / 桃園 / 彰化 / 台南</span>
+      </nav>
+    </div>
   </header>
 
   <main>
 
     <section id="about">
-      <h2>關於我</h2>
-      <p><span class="todo">[待填]</span> 用 3–5 句話介紹你的背景、專長與目前關注的方向。</p>
+      <h2>自我介紹</h2>
+      <p class="intro">具備 10 年全職金融資訊工程經驗，完整歷練「銀行系統維運（VMware/Linux）→ 企業網銀全端開發 → 法人金融 AP2AP 與資安強化 → 國家級跨行金融清算系統分析（SA）與 Kubernetes 容器化轉型」。現任職於財金資訊股份有限公司，深度參與「ISO 20022 國際電文轉置案」、「6000 全民普發雲端高併發壓測」、VMware Tanzu Kubernetes 導入，並推動「AI 自動化流程、模型參數調校與紅隊自動化 AI 內部資安防禦」。兼具 ISO 27001 資安認證與 7 張金融內控專業證照，擅長在高合規、高併發金融場域中交付安全且具前瞻性的系統架構。</p>
     </section>
+
+    <div class="stats">
+      <div class="stat"><b>10 年</b><span>金融資訊全職年資</span></div>
+      <div class="stat"><b>4 家</b><span>財金樞紐與大型銀行歷練</span></div>
+      <div class="stat"><b>3 項</b><span>國家級／跨行核心專案</span></div>
+      <div class="stat"><b>9 項</b><span>資安、Java 與金融證照</span></div>
+    </div>
 
     <section id="experience">
-      <h2>工作經歷</h2>
-      <div class="item">
-        <div class="item-title"><span class="todo">[待填] 職稱</span> · <span class="todo">[待填] 公司</span></div>
-        <div class="item-meta"><span class="todo">[待填] 起迄時間</span></div>
-        <p><span class="todo">[待填]</span> 主要職責與成果（可量化更佳）。</p>
-      </div>
-    </section>
+      <h2>專業工作經歷</h2>
 
-    <section id="projects">
-      <h2>專案作品</h2>
-      <div class="item">
-        <div class="item-title"><span class="todo">[待填] 專案名稱</span></div>
-        <div class="item-meta"><span class="todo">[待填] 技術棧</span></div>
-        <p><span class="todo">[待填]</span> 專案目標、你負責的部分、成果。</p>
-        <p><a href="https://github.com/Hao105/UCOM_Rubbish">UCOM_Rubbish</a></p>
+      <div class="job">
+        <div class="job-head">
+          <span class="job-title">財金資訊股份有限公司</span>
+          <span class="job-period">2021/11 ~ 至今（5年1個月）</span>
+        </div>
+        <div class="job-role">JAVA 工程師（全端 ／ 系統分析 SA ／ DevOps）</div>
+        <div class="job-meta">研發部設計三組｜金融資訊基礎設施（100~500人）｜台北市內湖區</div>
+        <ul class="points">
+          <li><b>核心金融系統維運與開發</b>：負責國家級跨行系統 FXML、FEDI 日常高可用維運及營運單位需求開發，涵蓋系統／業務分析、可行性評估、功能規劃、規格撰寫、進度管控與測試驗收。</li>
+          <li><b>DevOps 與雲原生容器化轉型</b>：兼任 DevOps 工程師，參與導入 VMware Tanzu Kubernetes 容器化平台，推動傳統金融系統邁向標準化部署與彈性擴充架構。</li>
+        </ul>
+        <div class="highlight">
+          <h4>★ 代表性重大專案實績</h4>
+          <ul>
+            <li><b>ISO 20022 國際電文轉置案</b>：擔任系統分析師（SA）與核心開發，負責既有龐雜邏輯程式逆向分析與設計、MT 電文轉置規格轉換、清算模型設計、ADM 模組開發及央行同資系統建置串接。</li>
+            <li><b>6000 全民普發現金</b>：負責全國等級高併發系統之自動化測試腳本撰寫與 AWS 雲端壓力測試，於正式上線前精準驗證系統承載極限並協助參數調校。</li>
+            <li><b>AI 自動化流程與紅隊資安防禦導入</b>：推動 AI 自動化流程導入與模型參數調整，提升系統維運診斷與推論穩定度；並透過紅隊自動化 AI（Automated AI Red-Teaming）主動模擬攻擊情境與弱點測試，實現金融內部資安主動防禦。</li>
+            <li><b>外幣提存建置案</b>：負責外幣系統跨系統串接與清算功能模組開發，確保跨幣別交易準確性與帳務一致性。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <span class="job-title">中國信託商業銀行股份有限公司</span>
+          <span class="job-period">2019/06 ~ 2021/10（2年5個月）</span>
+        </div>
+        <div class="job-role">全球法人金融部｜程式設計人員</div>
+        <div class="job-meta">銀行業（500人以上）｜台北市南港區</div>
+        <ul class="points">
+          <li><b>法人網銀 AP2AP 企業 ERP 對接平台開發</b>：主導與協助新功能開發，包含 Outbound 主動推送功能、MMas 通知機制與跨系統電文規格撰寫實作。</li>
+          <li><b>資安防護與程式碼品質把關</b>：執行金融級黑箱與白箱資安弱點掃描及修補調整、Trace Code、同儕 Code Review、UT 單元測試與回歸測試，確保大型金控系統零高風險漏洞上線。</li>
+          <li><b>後端開發與部署環境</b>：主力使用 Java、Oracle DB 進行後臺開發，並負責 WebLogic 部署與 SVN 版本控管。</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <span class="job-title">臺灣中小企業銀行股份有限公司</span>
+          <span class="job-period">2018/06 ~ 2019/06（1年1個月）</span>
+        </div>
+        <div class="job-role">企業網路銀行｜程式設計人員</div>
+        <div class="job-meta">銀行業（500人以上）｜台北市中正區</div>
+        <ul class="points">
+          <li><b>企業網路銀行全端開發</b>：使用 Java、Spring MVC、Hibernate、DB2 負責企網銀前後端功能開發、資料流處理與除錯，並撰寫操作流程與測試報告。</li>
+          <li><b>跨行金流鏈路追蹤與服務建置</b>：深入掌握「銀行中心 → FXML → 財金公司」交易訊息流並迅速排除異常；獨立建置 WebService 與 RESTful 簡訊／郵件發送服務，整合 Google reCAPTCHA API 強化資安防護。</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <span class="job-title">聯邦商業銀行股份有限公司</span>
+          <span class="job-period">2016/12 ~ 2018/06（1年7個月）</span>
+        </div>
+        <div class="job-role">系統管理人員</div>
+        <div class="job-meta">銀行業（500人以上）｜台北市內湖區</div>
+        <ul class="points">
+          <li><b>虛擬化集群與資安基礎設施維運</b>：負責 VMware 虛擬機建置、vMotion、VM HA / DRS 管理與伺服器故障排除；建立憑證中心啟用 SSL 防護，部署 FTP / KMS、Linux / Windows 環境與 Dell OpenManage 主機統一監控。</li>
+          <li><b>維運自動化工具開發</b>：撰寫 Batch / Shell Script 自動化批次作業，並以 Java 開發 CSV 效能監控 Log 視覺化分析工具，顯著縮短系統效能瓶頸診斷時間。</li>
+        </ul>
       </div>
     </section>
 
     <section id="skills">
-      <h2>技能</h2>
-      <ul class="tags">
-        <li>C# / .NET</li>
-        <li>Angular</li>
-        <li>SQL Server</li>
-        <li>Dapper</li>
-        <li><span class="todo">[待補充]</span></li>
-      </ul>
-    </section>
-
-    <section id="education">
-      <h2>學歷與證照</h2>
-      <div class="item">
-        <div class="item-title"><span class="todo">[待填] 學校 / 科系</span></div>
-        <div class="item-meta"><span class="todo">[待填] 年份</span></div>
+      <h2>核心技術能力</h2>
+      <div class="skill-row">
+        <h3>程式語言與後端框架</h3>
+        <ul class="tags">
+          <li>Java</li><li>J2EE</li><li>Spring Boot</li><li>Spring MVC</li><li>Hibernate</li><li>JSP / EJB</li><li>Node.js</li><li>Shell Script / Batch</li>
+        </ul>
+      </div>
+      <div class="skill-row">
+        <h3>前端與介面整合</h3>
+        <ul class="tags">
+          <li>HTML5 / XHTML</li><li>CSS</li><li>JavaScript</li><li>jQuery</li><li>RESTful API</li><li>SOAP / XML Web Services</li><li>Google reCAPTCHA</li>
+        </ul>
+      </div>
+      <div class="skill-row">
+        <h3>雲原生、容器與壓測</h3>
+        <ul class="tags">
+          <li>VMware Tanzu Kubernetes</li><li>AWS 雲端壓測</li><li>自動化測試腳本</li><li>VMware vSphere (HA/DRS/vMotion)</li><li>SVN</li>
+        </ul>
+      </div>
+      <div class="skill-row">
+        <h3>資料庫與應用伺服器</h3>
+        <ul class="tags">
+          <li>Oracle DB</li><li>IBM DB2</li><li>MS SQL</li><li>MySQL</li><li>JDBC/ODBC</li><li>WebLogic</li><li>WebSphere</li><li>Tomcat</li><li>Citrix</li>
+        </ul>
+      </div>
+      <div class="skill-row">
+        <h3>金融電文與資安合規</h3>
+        <ul class="tags">
+          <li>ISO 20022 (MX)</li><li>SWIFT MT 轉置</li><li>FXML / FEDI</li><li>AP2AP ERP 對接</li><li>黑白箱弱掃修補</li><li>SSL 憑證治理</li><li>ISO 27001</li><li>AI 自動化流程</li><li>模型參數調校</li><li>紅隊自動化 AI 資安防禦</li>
+        </ul>
+      </div>
+      <div class="skill-row">
+        <h3>作業系統與監控工具</h3>
+        <ul class="tags">
+          <li>Linux</li><li>IBM AIX</li><li>Windows Server</li><li>Foglight 效能監控</li><li>Dell OpenManage</li><li>Acronis 備份復原</li>
+        </ul>
       </div>
     </section>
 
+    <section id="projects">
+      <h2>個人作品</h2>
+      <div class="project">
+        <b>UCOM_Rubbish</b>
+        <p>個人專案，原始碼與說明見 <a href="https://github.com/Hao105/UCOM_Rubbish">GitHub: Hao105/UCOM_Rubbish</a>。</p>
+      </div>
+      <div class="project">
+        <b>springbootMysql</b>：Spring Boot + MySQL 分層 RESTful API 服務實作。
+      </div>
+      <div class="project">
+        <b>NodeJS 簡易聊天室</b>：Node.js 非同步事件驅動即時雙向通訊實作。
+      </div>
+      <div class="project">
+        <b>效能監視 Log 分析工具</b>：Java 解析伺服器 CSV 效能日誌並產出趨勢圖表。
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section id="education">
+        <h2>學歷與語言</h2>
+        <h3>國立勤益科技大學｜電子工程系 學士</h3>
+        <p class="job-meta">2012/08 ~ 2016/06（四技畢業）</p>
+        <p>在校以 Java 完成專題實作；大四參加金管會「翻轉人生公益專班」，半年內考取多張金融專業證照。</p>
+        <p><b>語言能力</b>：中文（母語）、台語（中等）、英文（讀中等／具技術文件閱讀力）。</p>
+      </section>
+
+      <section id="certs">
+        <h2>專業證照（共 9 項）</h2>
+        <div class="cert-group">
+          <h4>資訊安全與 Java 開發</h4>
+          <ul>
+            <li>ISO 27001 資訊安全管理系統認證（ISO 27001 LS）</li>
+            <li>恆逸教育訓練中心 OCJP（Java 專業課程結業證明）</li>
+          </ul>
+        </div>
+        <div class="cert-group">
+          <h4>金融業務與內控稽核（7 張）</h4>
+          <ul>
+            <li>銀行內部控制與內部稽核（台灣金融研訓院）</li>
+            <li>信託業業務人員信託業務專業測驗（台灣金融研訓院）</li>
+            <li>金融市場常識與職業道德（台灣金融研訓院）</li>
+            <li>投信投顧相關法規（含自律規範）（證基會）</li>
+            <li>證券商業務員 ／ 票券商業務人員（證基會）</li>
+            <li>產物保險業務員（中華民國產物保險核保學會）</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
     <section id="contact">
       <h2>聯絡方式</h2>
-      <p>Email：<a href="mailto:your-email@example.com"><span class="todo">[待填]</span></a></p>
+      <p>Email：<a href="mailto:s830512slove@gmail.com">s830512slove@gmail.com</a></p>
       <p>GitHub：<a href="https://github.com/Hao105">github.com/Hao105</a></p>
     </section>
 
   </main>
 
-  <footer>© <span id="year"></span> Hao105</footer>
+  <footer>© <span id="year"></span> 鍾孟浩 · 個人履歷</footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
