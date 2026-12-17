@@ -100,24 +100,27 @@ spec:
 
 ## 自我測驗
 
-<details>
-<summary>Q1: 為什麼 Helm 能夠在完全斷網的企業內網 (Air-gapped) 環境中正常部署應用程式？</summary>
+<details markdown="1">
+<summary markdown="span">Q1: 為什麼 Helm 能夠在完全斷網的企業內網 (Air-gapped) 環境中正常部署應用程式？</summary>
 
 **解答：** 
 因為 Helm 的核心是本地端的「渲染引擎」。它並不強制依賴外部的 Repository 或網際網路。只要您將包含 `Chart.yaml`, `values.yaml` 和 `templates/` 目錄的資料夾打包帶入內網，Helm 就能直接讀取該本地資料夾，在本地完成 YAML 的渲染並交給 API Server 部署。
+
 </details>
 
-<details>
-<summary>Q2: 我剛剛使用 helm repo add 加入了 bitnami 庫，接著立刻下指令 helm install my-db bitnami/mysql，為什麼系統報錯說找不到該 Chart？</summary>
+<details markdown="1">
+<summary markdown="span">Q2: 我剛剛使用 helm repo add 加入了 bitnami 庫，接著立刻下指令 helm install my-db bitnami/mysql，為什麼系統報錯說找不到該 Chart？</summary>
 
 **解答：** 
 因為您遺漏了最重要的 `helm repo update` 指令。新增 Repo 只是告訴 Helm 倉庫的網址，必須透過 update 指令將遠端的套件索引清單拉取到本地端，Helm 才會知道這個倉庫裡面究竟有哪些套件名稱與版本可以使用。
+
 </details>
 
-<details>
-<summary>Q3: 如果我自己在寫 Chart，想要測試寫出來的範本格式正不正確，但又不想真的把資源建立到 Kubernetes 叢集裡面，該加什麼參數？</summary>
+<details markdown="1">
+<summary markdown="span">Q3: 如果我自己在寫 Chart，想要測試寫出來的範本格式正不正確，但又不想真的把資源建立到 Kubernetes 叢集裡面，該加什麼參數？</summary>
 
 **解答：** 
 請在安裝指令後面加上 `--dry-run --debug`。這會讓渲染引擎啟動「模擬執行」模式，並將最終替換合成完畢的純 K8s YAML 直接輸出在終端機畫面上，方便您驗證語法、變數替換與縮排是否皆正確無誤。
+
 </details>
 {% endraw %}

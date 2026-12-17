@@ -27,3 +27,14 @@
 - 首頁的三個作品：`_data/works.yml`
 - 側欄自介與照片：`_config.yml` 的 `intro`、`photo`
 - 版面：`_layouts/`、`_includes/`、`assets/site.css`
+
+折疊區塊要加上 `markdown` 屬性，結尾標籤前留一個空行：
+
+```html
+<details markdown="1">
+<summary markdown="span">題目</summary>
+
+答案，可以用 **Markdown**。
+
+</details>
+```
