@@ -62,6 +62,21 @@ nav a:hover { text-decoration: underline; }
   font: 500 1rem "Noto Sans TC", sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: .3em;
 }
 
+.controls { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+
+/* 動態：只在 html.motion 時啟用，關閉時內容完整可見 */
+.stream { flex: 1 1 0; min-height: 170px; margin: 0 calc(var(--gutter) * -1); position: relative; }
+.stream canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero h1 { clip-path: inset(-5% -10%); }
+.hero h1 span { display: inline-block; }
+.motion .hero h1 span { animation: rise .9s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--n) * 130ms + 100ms); }
+@keyframes rise { from { transform: translateY(115%); } }
+main section { overflow-x: clip; }
+.big { font-variant-numeric: tabular-nums; }
+.motion h2 { transition: clip-path .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); clip-path: inset(-10% -5% -15% -5%); }
+.motion h2.wait { clip-path: inset(-10% -5% 100% -5%); transform: translateY(60%); }
+.motion [data-drift] { will-change: transform; }
+
 /* 自述 */
 .about { padding: var(--gap) var(--gutter); }
 .about p { max-width: 24em; font-size: clamp(1.5rem, 3.3vw, 2.75rem); line-height: 1.6; font-weight: 700; }
@@ -124,11 +139,16 @@ footer .mail { display: inline-block; margin: 2rem 0 1.5rem; font-size: clamp(1.
   .case.right, .now article:nth-of-type(n) { margin-left: 0; }
   nav { gap: .25rem 1.1rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; }
-}
+html:not(.motion) { scroll-behavior: auto; }
+html:not(.motion) * { transition: none !important; }
 </style>
+<script>
+// 預設依系統設定；使用者按過按鈕後以使用者的選擇為準
+let saved = null;
+try { saved = localStorage.getItem("motion"); } catch {}
+document.documentElement.classList.toggle("motion",
+  saved ? saved === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches);
+</script>
 </head>
 <body>
 
@@ -141,9 +161,10 @@ footer .mail { display: inline-block; margin: 2rem 0 1.5rem; font-size: clamp(1.
     <a href="#craft">技術</a>
     <a href="#contact">聯絡</a>
   </nav>
+  <div class="stream" aria-hidden="true"><canvas id="stream"></canvas></div>
   <div class="hero-body">
     <div>
-      <h1>鍾孟浩</h1>
+      <h1 aria-label="鍾孟浩"><span style="--n:0">鍾</span><span style="--n:1">孟</span><span style="--n:2">浩</span></h1>
       <p class="role">資深 Java 後端工程師，也做系統分析與 DevOps。在銀行與跨行清算系統裡工作了 10 年。</p>
     </div>
     <div>
@@ -154,7 +175,10 @@ footer .mail { display: inline-block; margin: 2rem 0 1.5rem; font-size: clamp(1.
         <div style="--n:3"><span class="tag"><i class="mt">:59:</i><i class="mx">&lt;Adr&gt;</i></span><span class="val">台北內湖／台中</span></div>
         <div style="--n:4"><span class="tag"><i class="mt">:70:</i><i class="mx">&lt;Ustrd&gt;</i></span><span class="val">Java, SA, DevOps</span></div>
       </div>
-      <button class="swap" id="swap" type="button">轉成 ISO 20022 格式</button>
+      <div class="controls">
+        <button class="swap" id="swap" type="button">轉成 ISO 20022 格式</button>
+        <button class="swap" id="motion" type="button">暫停動畫</button>
+      </div>
     </div>
   </div>
 </header>
@@ -317,13 +341,112 @@ footer .mail { display: inline-block; margin: 2rem 0 1.5rem; font-size: clamp(1.
 </footer>
 
 <script>
-const msg = document.getElementById("msg"), swap = document.getElementById("swap");
+const root = document.documentElement, $ = id => document.getElementById(id);
+const moving = () => root.classList.contains("motion");
+
+/* 個人資料電文：動態開啟時自動來回切換，手動按過就停止自動切換 */
+const msg = $("msg"), swap = $("swap");
+let manual = false;
 function toggle() {
-  const mx = msg.classList.toggle("is-mx");
-  swap.textContent = mx ? "轉回 SWIFT MT 格式" : "轉成 ISO 20022 格式";
+  swap.textContent = msg.classList.toggle("is-mx") ? "轉回 SWIFT MT 格式" : "轉成 ISO 20022 格式";
 }
-let auto = setTimeout(toggle, 1600);
-swap.addEventListener("click", () => { clearTimeout(auto); toggle(); });
+swap.addEventListener("click", () => { manual = true; toggle(); });
+setTimeout(() => { if (!manual) toggle(); }, 1600);
+setInterval(() => { if (!manual && moving() && !document.hidden) toggle(); }, 5000);
+
+/* 電文流：同一筆資料在中線左側是 MT，右側是對應的 ISO 20022 */
+const PAIRS = [["MT103", "pacs.008"], ["MT202", "pacs.009"], ["MT940", "camt.053"],
+  [":20:", "<MsgId>"], [":32A:", "<IntrBkSttlmAmt>"], [":50K:", "<Dbtr>"], [":52A:", "<DbtrAgt>"],
+  [":57A:", "<CdtrAgt>"], [":59:", "<Cdtr>"], [":70:", "<RmtInf>"], [":71A:", "<ChrgBr>"]];
+const cv = $("stream"), cx = cv.getContext("2d");
+let W, H, size, lanes = [], visible = true, last = 0, raf = 0;
+function layout() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  size = W < 800 ? 15 : 20;
+  const n = Math.max(3, Math.floor(H / (size * 2.3))), gap = size * (W < 800 ? 12 : 15);
+  lanes = Array.from({ length: n }, (_, i) => {
+    const count = Math.ceil(W / gap) + 2;
+    return { y: (i + .5) * H / n, speed: 38 + (i * 29) % 47, span: count * gap,
+      items: Array.from({ length: count }, (_, k) => ({ x: k * gap + (i * 97) % gap - gap, p: PAIRS[(i * 4 + k * 3) % PAIRS.length] })) };
+  });
+  draw();
+}
+function draw() {
+  cx.clearRect(0, 0, W, H);
+  cx.font = "500 " + size + 'px "IBM Plex Mono", monospace';
+  cx.textBaseline = "middle";
+  const gate = W / 2, cut = size * .35;
+  for (const side of [0, 1]) {
+    cx.save(); cx.beginPath();
+    side ? cx.rect(gate + cut, 0, W, H) : cx.rect(0, 0, gate - cut, H);
+    cx.clip(); cx.fillStyle = side ? "#cdeedd" : "#ffd24a";
+    for (const l of lanes) for (const t of l.items) cx.fillText(t.p[side], t.x, l.y);
+    cx.restore();
+  }
+  cx.fillStyle = "#fff"; cx.fillRect(gate - 1, 0, 2, H);
+}
+function frame(t) {
+  raf = 0;
+  const dt = Math.min((t - last) / 1000, .05); last = t;
+  for (const l of lanes) for (const it of l.items) {
+    it.x += l.speed * dt;
+    if (it.x > W) it.x -= l.span;
+  }
+  draw(); play();
+}
+function play() { if (!raf && moving() && visible) raf = requestAnimationFrame(frame); }
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; play(); }).observe(cv);
+new ResizeObserver(layout).observe(cv);
+document.fonts.ready.then(draw);
+
+/* 大字隨捲動滑入，到畫面中段時定位 */
+const drifts = [...document.querySelectorAll(".case .big, .now h3, .job h3, .work h3")];
+drifts.forEach(el => { el.dataset.drift = el.closest(".right") ? -1 : 1; });
+let ticking = false;
+function drift() {
+  ticking = false;
+  const vh = innerHeight, narrow = innerWidth <= 800;
+  const tops = drifts.map(el => el.parentElement.getBoundingClientRect().top);
+  drifts.forEach((el, i) => {
+    const p = moving() ? Math.min(1, Math.max(0, (tops[i] / vh - .5) / .5)) : 0;
+    const dir = narrow ? 1 : +el.dataset.drift;
+    el.style.transform = p ? "translateX(" + dir * p * p * innerWidth * .3 + "px)" : "";
+  });
+}
+function queue() { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }
+addEventListener("scroll", queue, { passive: true });
+addEventListener("resize", queue);
+drift();
+
+/* 標題揭開、數字跑動：各一次 */
+function count(el) {
+  const end = +el.textContent, t0 = performance.now();
+  (function step(t) {
+    const k = moving() ? Math.min(1, Math.max(0, (t - t0) / 1400)) : 1;
+    el.textContent = String(Math.round(end * (1 - (1 - k) ** 4))).padStart(String(end).length, "0");
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  seen.unobserve(e.target);
+  if (e.target.matches("h2")) e.target.classList.remove("wait");
+  else if (moving()) count(e.target);
+}), { rootMargin: "0px 0px -10% 0px" });
+document.querySelectorAll("h2").forEach(h => { h.classList.add("wait"); seen.observe(h); });
+document.querySelectorAll(".big").forEach(b => { if (/^\d+$/.test(b.textContent)) seen.observe(b); });
+
+/* 暫停／播放 */
+const btn = $("motion");
+const label = () => { btn.textContent = moving() ? "暫停動畫" : "播放動畫"; };
+btn.addEventListener("click", () => {
+  root.classList.toggle("motion");
+  try { localStorage.setItem("motion", moving() ? "on" : "off"); } catch {}
+  label(); drift(); last = performance.now(); play();
+});
+label();
 </script>
 </body>
 </html>
