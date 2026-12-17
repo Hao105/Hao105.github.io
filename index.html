@@ -67,6 +67,15 @@ nav a:hover { text-decoration: underline; }
 .about p { max-width: 24em; font-size: clamp(1.5rem, 3.3vw, 2.75rem); line-height: 1.6; font-weight: 700; }
 .about p + p { margin-top: 1.5em; max-width: 36em; font-size: 1.125rem; line-height: 1.9; font-weight: 400; color: var(--soft); }
 
+/* 現在 */
+.now { padding: 0 var(--gutter) var(--gap); }
+.now > p { margin-top: 1.25rem; color: var(--soft); }
+.now article { margin-top: clamp(3rem, 6vw, 5rem); }
+.now article:nth-of-type(2) { margin-left: 17%; }
+.now article:nth-of-type(3) { margin-left: 34%; }
+.now h3 { font-size: clamp(2rem, 5vw, 4.25rem); color: var(--pine); letter-spacing: -.02em; }
+.now article p { margin-top: 1rem; }
+
 /* 重點專案 */
 .cases { background: var(--mint); padding: var(--gap) var(--gutter); }
 .case { margin-top: clamp(4rem, 8vw, 7rem); }
@@ -112,8 +121,8 @@ footer .mail { display: inline-block; margin: 2rem 0 1.5rem; font-size: clamp(1.
 @media (max-width: 800px) {
   .hero-body, .pair, .job, .more, .study { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { font-size: 27vw; }
-  .case.right { margin-left: 0; }
-  nav { gap: .25rem 1.25rem; }
+  .case.right, .now article:nth-of-type(n) { margin-left: 0; }
+  nav { gap: .25rem 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -125,10 +134,11 @@ footer .mail { display: inline-block; margin: 2rem 0 1.5rem; font-size: clamp(1.
 
 <header class="hero">
   <nav aria-label="頁面導覽">
+    <a href="#now">現在</a>
     <a href="#cases">重點專案</a>
     <a href="#path">經歷</a>
     <a href="#works">作品</a>
-    <a href="#craft">技術與證照</a>
+    <a href="#craft">技術</a>
     <a href="#contact">聯絡</a>
   </nav>
   <div class="hero-body">
@@ -155,6 +165,23 @@ footer .mail { display: inline-block; margin: 2rem 0 1.5rem; font-size: clamp(1.
   <p>目前任職於財金資訊，參與 ISO 20022 電文轉置、全民普發現金的雲端壓測，以及 VMware Tanzu Kubernetes 導入，同時推動 AI 自動化流程與紅隊自動化 AI 的內部資安防禦。擅長在高合規、高併發的金融環境交付安全的系統。</p>
 </section>
 
+<section class="now" id="now">
+  <h2>現在正在做</h2>
+  <p>在財金資訊進行中的三件事。</p>
+  <article>
+    <h3>紅隊 AI 滲透測試</h3>
+    <p>用自動化的紅隊 AI 模擬攻擊情境，主動找出內部系統的弱點，趕在真正的攻擊之前補強。</p>
+  </article>
+  <article>
+    <h3>Tanzu VKS 基礎架構</h3>
+    <p>建置 VMware Tanzu 的 vSphere Kubernetes Service（VKS）環境，作為金融系統容器化的底層平台。</p>
+  </article>
+  <article>
+    <h3>地端 Agentic AI</h3>
+    <p>使用 NVIDIA H100 自建地端推論環境，以 vLLM 提供模型服務，在上面開發能自主執行任務的 AI 代理人。</p>
+  </article>
+</section>
+
 <section class="cases" id="cases">
   <h2>重點專案</h2>
   <article class="case">
@@ -169,7 +196,7 @@ footer .mail { display: inline-block; margin: 2rem 0 1.5rem; font-size: clamp(1.
   </article>
   <div class="pair case">
     <article>
-      <div class="big">紅隊 AI</div>
+      <div class="big">AI 導入</div>
       <h3>AI 自動化與資安防禦導入</h3>
       <p>導入 AI 自動化流程並調整模型參數，提升維運診斷與推論的穩定度。以紅隊自動化 AI 主動模擬攻擊、測試弱點。</p>
     </article>
@@ -263,7 +290,7 @@ footer .mail { display: inline-block; margin: 2rem 0 1.5rem; font-size: clamp(1.
     <p>後端以 <b>Java、Spring Boot、Spring MVC、Hibernate</b> 為主，也寫 J2EE、JSP／EJB、Node.js 與 Shell Script。</p>
     <p>前端與介接用 <b>JavaScript、jQuery、RESTful API、SOAP</b>，以及 HTML5 與 CSS。</p>
     <p>資料庫碰過 <b>Oracle、DB2、MS SQL、MySQL</b>，應用伺服器則有 WebLogic、WebSphere、Tomcat 與 Citrix。</p>
-    <p>部署與測試用 <b>Tanzu Kubernetes、vSphere、AWS</b> 壓測與自動化測試腳本，版控使用 SVN。</p>
+    <p>部署與測試用 <b>Tanzu Kubernetes、vSphere、AWS</b> 壓測與自動化測試腳本，版控使用 SVN。地端 AI 則以 <b>vLLM</b> 搭配 H100 部署模型。</p>
     <p>金融領域熟悉 <b>ISO 20022、SWIFT MT、FXML、FEDI、AP2AP</b>，並具備弱點修補、SSL 憑證治理與 ISO 27001 經驗。</p>
     <p>維運過 <b>Linux、IBM AIX、Windows Server</b>，搭配 Foglight、Dell OpenManage 與 Acronis 監控和備份。</p>
   </div>
